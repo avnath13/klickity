@@ -1,9 +1,10 @@
 // Capture README screenshots with Playwright, seeded with dummy history so the
 // charts look full and the typist hits the real on-screen words (high accuracy).
 //
-//   npm run dev                         # one terminal
-//   npx playwright install chromium     # one-time
-//   npm run shots                       # another terminal -> docs/screenshots/*.png
+//   npm run dev                            # one terminal
+//   npm i -D playwright                    # one-time (not a bundled dependency)
+//   npx playwright install chromium        # one-time
+//   npm run shots                          # another terminal -> docs/screenshots/*.png
 //
 // Override the target with BASE_URL=... if not on http://localhost:5173.
 
