@@ -2,7 +2,7 @@
 
 **An ASMR mechanical-keyboard typing playground for the browser.** Type to a wall of real switch sounds while the keys light up beneath your fingers, then run a speed test and watch your WPM climb. The whole experience is built around the satisfying *thock* and *clack* of mechanical keyboards, paired with calm, gradient visuals for an ASMR feel.
 
-> **Live demo:** _coming soon_ <!-- TODO: replace with the Vercel URL, e.g. https://klickity.vercel.app -->
+> **Live demo:** **[klickityy-self.vercel.app](https://klickityy-self.vercel.app/)**
 
 ![Klickity typing test](docs/screenshots/hero.png)
 
