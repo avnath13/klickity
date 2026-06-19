@@ -13,8 +13,8 @@ interface Seg {
 
 /**
  * Renders the typing prompt with word wrapping, a smoothly gliding caret, and
- * line-by-line vertical scrolling (the active line stays near the top). The
- * caret position is measured from the DOM so it tracks proportional fonts.
+ * line-by-line vertical scrolling (the active line is kept vertically centered).
+ * The caret position is measured from the DOM so it tracks proportional fonts.
  */
 export function TypingPrompt({ target, typed, dim }: Props) {
   const innerRef = useRef<HTMLDivElement>(null);
@@ -46,11 +46,17 @@ export function TypingPrompt({ target, typed, dim }: Props) {
     const el = activeRef.current;
     const inner = innerRef.current;
     if (!el || !inner) return;
-    const lh = el.offsetHeight || 30;
-    setCaret({ x: el.offsetLeft, y: el.offsetTop, h: lh });
-    const line = Math.round(el.offsetTop / lh);
-    // Keep the active line as the first visible line once we're past line 0.
-    setShift(Math.max(0, line) * lh);
+    // Real line pitch comes from the computed line-height, NOT the glyph's
+    // offsetHeight (which is only the font box and underestimates the pitch,
+    // throwing off the line index and clipping the active line).
+    const computed = parseFloat(getComputedStyle(inner).lineHeight);
+    const pitch = Number.isFinite(computed) && computed > 0 ? computed : el.offsetHeight || 30;
+    // Caret height tracks the glyph box so it stays text-sized.
+    setCaret({ x: el.offsetLeft, y: el.offsetTop, h: el.offsetHeight || pitch });
+    const line = Math.round(el.offsetTop / pitch);
+    // Center the active line: keep one line visible above it (once past line 0)
+    // so the line being typed sits in the middle of the prompt window.
+    setShift(Math.max(0, line - 1) * pitch);
   }, [typed, target, segments]);
 
   const renderChar = (ch: string, idx: number, key: string | number) => {
